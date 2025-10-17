@@ -1,0 +1,794 @@
+/* Estilos personalizados para Tempel México */
+/* Colores corporativos y animaciones profesionales */
+
+:root {
+    --tempel-blue: #1e3a8a;
+    --tempel-blue-light: #3b82f6;
+    --tempel-blue-dark: #1e293b;
+    --tempel-gray: #64748b;
+    --tempel-gray-light: #f1f5f9;
+    --tempel-success: #10b981;
+    --tempel-warning: #f59e0b;
+    --tempel-error: #ef4444;
+}
+
+/* ============ ESTILOS PROFESIONALES PARA HEADER Y SIDEBAR ============ */
+
+/* Header profesional */
+header {
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Dropdown menus con sombras suaves */
+#userDropdown {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(8px);
+}
+
+/* Sidebar con gradientes sutiles */
+#sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+
+/* Items de navegación con efectos hover mejorados */
+.nav-item {
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover {
+    transform: translateX(2px);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.1);
+}
+
+.nav-item.active {
+    background: linear-gradient(90deg, var(--tempel-blue) 0%, var(--tempel-blue-light) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    transform: translateX(4px);
+}
+
+.nav-item.active .bg-tempel-blue {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.nav-item.active span {
+    color: white;
+}
+
+/* Animación para los iconos */
+.nav-item i {
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover i {
+    transform: scale(1.1);
+}
+
+/* Efectos para botones */
+button {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Badges con animaciones */
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Gradientes para elementos destacados */
+.bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, var(--color-stops));
+}
+
+/* Sombras profesionales */
+.shadow-lg {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Bordes sutiles */
+.border-gray-200 {
+    border-color: #e5e7eb;
+}
+
+/* Estados de focus mejorados */
+button:focus,
+.nav-item:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Transiciones suaves para chevrons */
+#adminChevron {
+    transition: transform 0.2s ease;
+}
+
+#adminChevron.rotate-90 {
+    transform: rotate(90deg);
+}
+
+/* Submenu con animación */
+#adminSubmenu {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* Botones del submenu */
+#adminSubmenu button {
+    opacity: 0.8;
+    transition: all 0.15s ease;
+}
+
+#adminSubmenu button:hover {
+    opacity: 1;
+    background-color: rgba(59, 130, 246, 0.05);
+    transform: translateX(4px);
+}
+
+/* Responsive improvements */
+@media (max-width: 1024px) {
+    #sidebar {
+        transform: translateX(-100%);
+    }
+    
+    #sidebar:not(.-translate-x-full) {
+        transform: translateX(0);
+    }
+}
+
+/* ============ ANIMACIONES ORIGINALES ============ */
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .5;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+        animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        transform: translate3d(0,0,0);
+    }
+    40%, 43% {
+        animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+        transform: translate3d(0, -8px, 0);
+    }
+    70% {
+        animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+        transform: translate3d(0, -4px, 0);
+    }
+    90% {
+        transform: translate3d(0,-1px,0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* Clases de utilidad para animaciones */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+/* Efectos de hover mejorados */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilos para el explorador de archivos */
+.folder-item, .file-item {
+    transition: all 0.2s ease;
+    border-radius: 0.5rem;
+}
+
+.folder-item:hover, .file-item:hover {
+    background-color: var(--tempel-gray-light);
+    transform: translateX(4px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para las barras de progreso */
+.progress-bar-container {
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent);
+    background-size: 200px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Sombras corporativas */
+.corporate-shadow {
+    box-shadow: 
+        0 4px 6px -1px rgba(30, 58, 138, 0.1),
+        0 2px 4px -1px rgba(30, 58, 138, 0.06);
+}
+
+.corporate-shadow-lg {
+    box-shadow: 
+        0 10px 15px -3px rgba(30, 58, 138, 0.1),
+        0 4px 6px -2px rgba(30, 58, 138, 0.05);
+}
+
+/* Estilos para los botones */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* Animación de carga para el análisis */
+.analysis-loader {
+    position: relative;
+}
+
+.analysis-loader::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid var(--tempel-gray-light);
+    border-top: 3px solid var(--tempel-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para las notificaciones */
+.notification {
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Efectos de glassmorphism para elementos modernos */
+.glass {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Responsive mejorado */
+@media (max-width: 768px) {
+    .grid-responsive {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .text-responsive {
+        font-size: 1rem;
+    }
+    
+    .p-responsive {
+        padding: 1rem;
+    }
+}
+
+/* Estilos para el modal */
+.modal-backdrop {
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Indicadores de estado mejorados */
+.status-indicator {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.status-indicator::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+}
+
+.status-indicator.approved::before {
+    background-color: var(--tempel-success);
+}
+
+.status-indicator.alert::before {
+    background-color: var(--tempel-warning);
+}
+
+.status-indicator.error::before {
+    background-color: var(--tempel-error);
+}
+
+/* Estilos para las estadísticas */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--tempel-blue), var(--tempel-blue-light));
+}
+
+/* Animaciones de carga para elementos */
+.skeleton {
+    background: linear-gradient(90deg, 
+        #f0f0f0 25%, 
+        #e0e0e0 50%, 
+        #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Estilos para el historial */
+.history-item {
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover {
+    border-left-color: var(--tempel-blue);
+    background-color: rgba(30, 58, 138, 0.05);
+}
+
+/* Mejoras tipográficas */
+.font-corporate {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: -0.025em;
+}
+
+.text-shadow {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para scroll personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--tempel-gray-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--tempel-gray);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--tempel-blue);
+}
+
+/* Efectos de enfoque mejorados */
+button:focus,
+input:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Transiciones globales suaves */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+}
+
+/* Animación para elementos que aparecen */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Delay para animaciones escalonadas */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Estilos para impresión */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* Estilos para Sidebar */
+.nav-item {
+    color: var(--tempel-gray);
+    background-color: transparent;
+}
+
+.nav-item:hover {
+    background-color: rgba(30, 58, 138, 0.1);
+    color: var(--tempel-blue);
+}
+
+.nav-item.active {
+    background-color: var(--tempel-blue);
+    color: white;
+}
+
+.nav-item.active:hover {
+    background-color: var(--tempel-blue-dark);
+}
+
+/* Estilos para secciones */
+.section-content {
+    min-height: calc(100vh - 5rem);
+}
+
+.section-content.hidden {
+    display: none !important;
+}
+
+/* Estilos para el explorador de archivos */
+.folder-tree-item {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.folder-tree-item:hover {
+    background-color: var(--tempel-gray-light);
+}
+
+.folder-tree-item.selected {
+    background-color: rgba(30, 58, 138, 0.1);
+    color: var(--tempel-blue);
+    font-weight: 600;
+}
+
+.folder-tree-item.expanded .folder-icon {
+    transform: rotate(90deg);
+}
+
+.folder-icon {
+    transition: transform 0.2s ease;
+}
+
+/* Estilos para la tabla de archivos */
+.files-table {
+    border-collapse: collapse;
+}
+
+.files-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.files-table tbody tr:hover {
+    background-color: rgba(30, 58, 138, 0.05);
+}
+
+.file-row {
+    cursor: pointer;
+}
+
+.file-icon {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.file-icon.jpg, .file-icon.png {
+    color: var(--tempel-warning);
+}
+
+.file-icon.pdf {
+    color: var(--tempel-error);
+}
+
+.file-icon.txt, .file-icon.csv {
+    color: var(--tempel-gray);
+}
+
+/* Badge de estado */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.approved {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--tempel-success);
+}
+
+.status-badge.alert {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--tempel-warning);
+}
+
+/* Botones de acción */
+.action-btn {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.primary {
+    background-color: var(--tempel-blue);
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background-color: var(--tempel-blue-dark);
+}
+
+.action-btn.secondary {
+    background-color: transparent;
+    color: var(--tempel-gray);
+    border-color: var(--tempel-gray);
+}
+
+.action-btn.secondary:hover {
+    background-color: var(--tempel-gray);
+    color: white;
+}
+
+/* Paginación */
+.pagination-btn {
+    min-width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-btn.active {
+    background-color: var(--tempel-blue);
+    color: white;
+}
+
+/* Filtros de búsqueda */
+.search-filters input:focus,
+.search-filters select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--tempel-blue);
+    border-color: transparent;
+}
+
+/* Loading states */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 0.25rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--tempel-gray);
+}
+
+.breadcrumb .separator {
+    margin: 0 0.5rem;
+    color: var(--tempel-gray);
+}
+
+.breadcrumb .current {
+    color: var(--tempel-blue);
+    font-weight: 600;
+}
+
+/* Estadísticas mejoradas */
+.stats-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--tempel-blue), var(--tempel-blue-light));
+}
+
+/* Animaciones para la nueva interfaz */
+.slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.fade-in-down {
+    animation: fadeInDown 0.4s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    #sidebar {
+        position: fixed;
+        z-index: 40;
+    }
+    
+    .section-content {
+        padding: 1rem;
+    }
+    
+    .grid.lg\\:grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .lg\\:col-span-1,
+    .lg\\:col-span-3 {
+        grid-column: span 1;
+    }
+}
+
+/* Modo oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --tempel-gray-light: #1e293b;
+        --tempel-blue-dark: #f1f5f9;
+    }
+    
+    .dark-mode {
+        background-color: #0f172a;
+        color: #f1f5f9;
+    }
+}

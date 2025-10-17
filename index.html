@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tempel México - Sistema de Verificación de Empaque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "tempel-blue": "#1e3a8a",
+              "tempel-blue-light": "#3b82f6",
+              "tempel-blue-dark": "#1e293b",
+              "tempel-gray": "#64748b",
+              "tempel-gray-light": "#f1f5f9",
+              "tempel-success": "#10b981",
+              "tempel-warning": "#f59e0b",
+              "tempel-error": "#ef4444",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="h-full bg-tempel-gray-light font-sans">
+    <!-- Header -->
+    <header
+      class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Left section -->
+          <div class="flex items-center">
+            <button
+              id="sidebarToggle"
+              class="lg:hidden mr-4 p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-tempel-blue transition-colors"
+            >
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div
+                  class="bg-gradient-to-br from-tempel-blue to-tempel-blue-light text-white p-2.5 rounded-xl shadow-lg"
+                >
+                  <i class="fas fa-industry text-xl"></i>
+                </div>
+              </div>
+              <div class="ml-4 hidden sm:block">
+                <h1 class="text-xl font-bold text-gray-900">Tempel México</h1>
+                <p class="text-sm text-gray-500">Sistema de Verificación IA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center section - Breadcrumb -->
+          <div
+            class="hidden md:flex items-center space-x-2 text-sm text-gray-500"
+          >
+            <span>Dashboard</span>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-gray-900 font-medium"
+              >Verificación de Empaque</span
+            >
+          </div>
+
+          <!-- Right section -->
+          <div class="flex items-center space-x-4">
+            <!-- User Profile -->
+            <div class="relative">
+              <button
+                id="userMenuToggle"
+                class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-tempel-blue"
+              >
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="h-8 w-8 bg-gradient-to-br from-tempel-blue to-tempel-blue-light rounded-full flex items-center justify-center text-white text-sm font-semibold"
+                  >
+                    ES
+                  </div>
+                  <div class="hidden sm:block text-left">
+                    <p class="text-sm font-medium text-gray-900">
+                      Emanuel Salinas
+                    </p>
+                    <p class="text-xs text-gray-500">Operador Senior</p>
+                  </div>
+                  <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                </div>
+              </button>
+
+              <!-- User Dropdown Menu -->
+              <div
+                id="userDropdown"
+                class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50"
+              >
+                <div class="px-4 py-3 border-b border-gray-100">
+                  <p class="text-sm font-medium text-gray-900">
+                    Emanuel Salinas
+                  </p>
+                  <p class="text-xs text-gray-500">emanuel.salinas@tempel.mx</p>
+                </div>
+                <a
+                  href="#"
+                  class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                >
+                  <i class="fas fa-user mr-3 text-gray-400"></i>
+                  Mi Perfil
+                </a>
+                <a
+                  href="#"
+                  class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                >
+                  <i class="fas fa-cog mr-3 text-gray-400"></i>
+                  Configuración
+                </a>
+                <a
+                  href="#"
+                  class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                >
+                  <i class="fas fa-question-circle mr-3 text-gray-400"></i>
+                  Ayuda y Soporte
+                </a>
+                <div class="border-t border-gray-100 mt-1 pt-1">
+                  <a
+                    href="#"
+                    class="flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+                  >
+                    <i class="fas fa-sign-out-alt mr-3 text-red-500"></i>
+                    Cerrar Sesión
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="hidden sm:flex items-center">
+              <div
+                class="flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium"
+              >
+                <div
+                  class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"
+                ></div>
+                En línea
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="flex">
+      <nav
+        id="sidebar"
+        class="bg-white shadow-lg w-72 min-h-screen fixed lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 ease-in-out z-40 border-r border-gray-200"
+      >
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div
+                class="bg-gradient-to-br from-tempel-blue to-tempel-blue-light text-white p-2 rounded-lg"
+              >
+                <i class="fas fa-industry text-lg"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-gray-900">Tempel MX</h2>
+                <p class="text-xs text-gray-500">v2.1.4</p>
+              </div>
+            </div>
+            <button
+              id="sidebarClose"
+              class="lg:hidden p-1 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="flex-1 overflow-y-auto py-6">
+          <nav class="px-4 space-y-2">
+            <!-- Main Navigation -->
+            <div class="mb-6">
+              <h3
+                class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3"
+              >
+                Principal
+              </h3>
+
+              <button
+                id="navVerification"
+                class="nav-item active w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-tempel-blue bg-opacity-10 text-tempel-blue p-2 rounded-lg mr-3 group-hover:bg-opacity-20 transition-colors"
+                  >
+                    <i class="fas fa-microscope text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-900">Verificación</span>
+                </div>
+                <div
+                  class="ml-auto bg-tempel-blue text-white text-xs px-2 py-1 rounded-full"
+                >
+                  Live
+                </div>
+              </button>
+
+              <button
+                id="navEvidence"
+                class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                  >
+                    <i class="fas fa-folder-open text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-700">Evidencias</span>
+                </div>
+                <span
+                  class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full"
+                  >1.2k</span
+                >
+              </button>
+
+              <button
+                id="navReports"
+                class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                  >
+                    <i class="fas fa-chart-line text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-700">Reportes</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="mb-6">
+              <h3
+                class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3"
+              >
+                Análisis
+              </h3>
+
+              <button
+                class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                  >
+                    <i class="fas fa-chart-bar text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-700">Dashboard</span>
+                </div>
+              </button>
+
+              <button
+                class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                  >
+                    <i class="fas fa-robot text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-700">IA & ML</span>
+                </div>
+                <div
+                  class="ml-auto bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full"
+                >
+                  Beta
+                </div>
+              </button>
+            </div>
+
+            <!-- Admin Section -->
+            <div class="mb-6">
+              <h3
+                class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3"
+              >
+                Administración
+              </h3>
+
+              <!-- Admin Menu with Dropdown -->
+              <div class="relative">
+                <button
+                  id="adminMenuToggle"
+                  class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+                >
+                  <div class="flex items-center flex-1">
+                    <div
+                      class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                    >
+                      <i class="fas fa-shield-alt text-sm"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">Admin</span>
+                  </div>
+                  <i
+                    id="adminChevron"
+                    class="fas fa-chevron-right text-xs text-gray-400 transition-transform duration-200"
+                  ></i>
+                </button>
+
+                <!-- Admin Submenu -->
+                <div id="adminSubmenu" class="hidden mt-1 ml-6 space-y-1">
+                  <button
+                    class="w-full text-left px-3 py-2 rounded-lg transition-colors hover:bg-gray-50 flex items-center text-sm"
+                  >
+                    <i class="fas fa-users text-xs text-gray-400 mr-3"></i>
+                    <span class="text-gray-600">Usuarios</span>
+                  </button>
+                  <button
+                    class="w-full text-left px-3 py-2 rounded-lg transition-colors hover:bg-gray-50 flex items-center text-sm"
+                  >
+                    <i class="fas fa-key text-xs text-gray-400 mr-3"></i>
+                    <span class="text-gray-600">Permisos</span>
+                  </button>
+                  <button
+                    class="w-full text-left px-3 py-2 rounded-lg transition-colors hover:bg-gray-50 flex items-center text-sm"
+                  >
+                    <i class="fas fa-database text-xs text-gray-400 mr-3"></i>
+                    <span class="text-gray-600">Base de Datos</span>
+                  </button>
+                  <button
+                    class="w-full text-left px-3 py-2 rounded-lg transition-colors hover:bg-gray-50 flex items-center text-sm"
+                  >
+                    <i class="fas fa-server text-xs text-gray-400 mr-3"></i>
+                    <span class="text-gray-600">Sistema</span>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                id="navSettings"
+                class="nav-item w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center group hover:bg-gray-50"
+              >
+                <div class="flex items-center flex-1">
+                  <div
+                    class="bg-gray-100 text-gray-600 p-2 rounded-lg mr-3 group-hover:bg-gray-200 transition-colors"
+                  >
+                    <i class="fas fa-cog text-sm"></i>
+                  </div>
+                  <span class="font-medium text-gray-700">Configuración</span>
+                </div>
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-gray-200">
+          <!-- System Status -->
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <div
+                  class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"
+                ></div>
+                <span class="text-sm font-medium text-green-800"
+                  >Sistema Activo</span
+                >
+              </div>
+              <span class="text-xs text-green-600">99.9%</span>
+            </div>
+            <div class="mt-2 text-xs text-green-700">
+              Última sincronización: Hace 2 min
+            </div>
+          </div>
+
+          <!-- Help & Support -->
+          <button
+            class="w-full flex items-center justify-center px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-sm text-gray-700"
+          >
+            <i class="fas fa-life-ring mr-2"></i>
+            Ayuda y Soporte
+          </button>
+        </div>
+      </nav>
+
+      <!-- Overlay para móvil -->
+      <div
+        id="sidebarOverlay"
+        class="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden hidden"
+      ></div>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-h-screen bg-tempel-gray-light">
+        <!-- Sección: Estación de Verificación -->
+        <div id="verificationSection" class="section-content p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Panel de Control Principal -->
+            <div class="lg:col-span-2">
+              <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                  <h2 class="text-3xl font-bold text-tempel-blue-dark mb-4">
+                    Estación de Verificación
+                  </h2>
+
+                  <!-- Estado del Sistema -->
+                  <div
+                    id="systemStatus"
+                    class="inline-flex items-center bg-tempel-success bg-opacity-10 text-tempel-success px-4 py-2 rounded-lg mb-6"
+                  >
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span class="font-semibold"
+                      >Sistema Listo - Esperando Escaneo de Etiqueta</span
+                    >
+                  </div>
+
+                  <!-- Información de la OP Actual -->
+                  <div
+                    id="opInfo"
+                    class="hidden bg-tempel-blue bg-opacity-10 rounded-lg p-4 mb-6"
+                  >
+                    <div
+                      class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center"
+                    >
+                      <div>
+                        <span class="text-sm text-tempel-gray"
+                          >OP Escaneada</span
+                        >
+                        <div
+                          id="scannedOP"
+                          class="text-xl font-bold text-tempel-blue"
+                        >
+                          -
+                        </div>
+                      </div>
+                      <div>
+                        <span class="text-sm text-tempel-gray"
+                          >Piezas Esperadas</span
+                        >
+                        <div
+                          id="expectedPieces"
+                          class="text-xl font-bold text-tempel-blue"
+                        >
+                          -
+                        </div>
+                      </div>
+                      <div>
+                        <span class="text-sm text-tempel-gray"
+                          >Fotos Necesarias</span
+                        >
+                        <div
+                          id="photosNeeded"
+                          class="text-xl font-bold text-tempel-blue"
+                        >
+                          -
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Progreso de Fotos -->
+                  <div
+                    id="photoProgress"
+                    class="hidden bg-white border-2 border-tempel-blue rounded-lg p-4 mb-6"
+                  >
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm font-semibold text-tempel-blue"
+                        >Progreso de Captura</span
+                      >
+                      <span id="photoCounter" class="text-sm text-tempel-gray"
+                        >0 / 0</span
+                      >
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                      <div
+                        id="photoProgressBar"
+                        class="bg-tempel-blue h-2 rounded-full transition-all duration-300"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <!-- Área de Simulación de Caja -->
+                  <div id="boxArea" class="relative mb-8">
+                    <div
+                      class="bg-gradient-to-br from-tempel-gray-light to-white border-4 border-dashed border-tempel-gray rounded-xl p-12 transition-all duration-500"
+                    >
+                      <div id="boxPlaceholder" class="text-center">
+                        <div class="text-6xl text-tempel-gray mb-4">
+                          <i class="fas fa-box-open"></i>
+                        </div>
+                        <p class="text-xl text-tempel-gray-dark font-semibold">
+                          Coloque la caja aquí
+                        </p>
+                        <p class="text-tempel-gray mt-2">
+                          Primero escanee la etiqueta de la OP
+                        </p>
+                      </div>
+
+                      <!-- Simulación de Cámara y Análisis -->
+                      <div id="cameraSimulation" class="hidden text-center">
+                        <div class="text-6xl text-tempel-blue mb-4">
+                          <i class="fas fa-camera"></i>
+                        </div>
+                        <div
+                          id="currentPhotoInfo"
+                          class="text-lg text-tempel-blue font-semibold mb-4"
+                        >
+                          Capturando Foto 1 de 1...
+                        </div>
+                        <div
+                          class="bg-white border-2 border-dashed border-tempel-blue rounded-lg p-6 mb-4"
+                        >
+                          <div
+                            id="simulatedPhoto"
+                            class="text-4xl text-tempel-gray mb-2"
+                          >
+                            📷
+                          </div>
+                          <div
+                            id="photoDescription"
+                            class="text-sm text-tempel-gray"
+                          >
+                            Analizando imagen con IA...
+                          </div>
+                        </div>
+                        <div id="aiAnalysis" class="text-sm space-y-1">
+                          <div class="analysis-step">
+                            🔍 Procesando imagen...
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Animación de Análisis Tradicional -->
+                      <div id="analysisAnimation" class="hidden">
+                        <div
+                          class="text-6xl text-tempel-blue mb-4 animate-pulse"
+                        >
+                          <i class="fas fa-search"></i>
+                        </div>
+                        <div
+                          class="text-xl text-tempel-blue font-semibold mb-4"
+                        >
+                          Analizando...
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                          <div
+                            id="progressBar"
+                            class="bg-tempel-blue h-3 rounded-full transition-all duration-100"
+                            style="width: 0%"
+                          ></div>
+                        </div>
+                        <div
+                          id="analysisSteps"
+                          class="text-sm text-tempel-gray"
+                        >
+                          <div class="step">Verificando dimensiones...</div>
+                        </div>
+                      </div>
+
+                      <!-- Resultado -->
+                      <div id="result" class="hidden">
+                        <div id="resultIcon" class="text-6xl mb-4"></div>
+                        <div
+                          id="resultText"
+                          class="text-2xl font-bold mb-4"
+                        ></div>
+                        <div id="resultDetails" class="text-tempel-gray"></div>
+
+                        <!-- Modal de Verificación de Error -->
+                        <div
+                          id="errorVerification"
+                          class="hidden mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg"
+                        >
+                          <p
+                            class="text-yellow-800 font-semibold mb-3 flex items-center"
+                          >
+                            <i class="fas fa-question-circle mr-2"></i>
+                            ¿El conteo manual confirma el resultado de la IA?
+                          </p>
+                          <div class="space-y-3">
+                            <button
+                              id="operatorError"
+                              class="w-full bg-tempel-success text-white py-3 px-4 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center"
+                            >
+                              <i class="fas fa-check-circle mr-2"></i>
+                              ✅ La IA está correcta - Confirmar discrepancia en
+                              empaque
+                            </button>
+                            <button
+                              id="systemError"
+                              class="w-full bg-tempel-warning text-white py-3 px-4 rounded-lg hover:bg-yellow-600 transition-colors flex items-center justify-center"
+                            >
+                              <i class="fas fa-robot mr-2"></i>
+                              🔄 La IA se equivocó - Enviar fotos para
+                              reentrenamiento
+                            </button>
+                          </div>
+                          <p class="text-xs text-gray-600 mt-3 text-center">
+                            Tu feedback ayuda a mejorar la precisión del sistema
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Botones de Control -->
+                  <div class="text-center space-y-4">
+                    <!-- Botón de Escaneo -->
+                    <button
+                      id="scanBtn"
+                      class="bg-tempel-success hover:bg-green-600 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    >
+                      <i class="fas fa-qrcode mr-2"></i>
+                      Escanear Etiqueta OP
+                    </button>
+
+                    <!-- Botón Principal -->
+                    <button
+                      id="analyzeBtn"
+                      class="hidden bg-tempel-blue hover:bg-tempel-blue-dark text-white font-bold py-4 px-8 rounded-xl text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    >
+                      <i class="fas fa-camera mr-2"></i>
+                      <span id="analyzeBtnText">Iniciar Captura de Fotos</span>
+                    </button>
+
+                    <button
+                      id="resetBtn"
+                      class="hidden ml-4 bg-tempel-gray hover:bg-tempel-gray-dark text-white font-bold py-4 px-6 rounded-xl text-xl transition-all duration-300"
+                    >
+                      <i class="fas fa-redo mr-2"></i>
+                      Nueva OP
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Estadísticas del Día -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                  <div
+                    class="text-3xl font-bold text-tempel-success mb-2"
+                    id="approvedCount"
+                  >
+                    0
+                  </div>
+                  <p class="text-tempel-gray">Cajas Aprobadas</p>
+                  <div class="mt-2">
+                    <i
+                      class="fas fa-check-circle text-tempel-success text-xl"
+                    ></i>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                  <div
+                    class="text-3xl font-bold text-tempel-warning mb-2"
+                    id="alertCount"
+                  >
+                    0
+                  </div>
+                  <p class="text-tempel-gray">Alertas</p>
+                  <div class="mt-2">
+                    <i
+                      class="fas fa-exclamation-triangle text-tempel-warning text-xl"
+                    ></i>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                  <div
+                    class="text-3xl font-bold text-tempel-blue mb-2"
+                    id="totalCount"
+                  >
+                    0
+                  </div>
+                  <p class="text-tempel-gray">Total Procesadas</p>
+                  <div class="mt-2">
+                    <i class="fas fa-boxes text-tempel-blue text-xl"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Lateral -->
+            <div class="space-y-6">
+              <!-- Historial Reciente -->
+              <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-tempel-blue-dark mb-4">
+                  <i class="fas fa-history mr-2"></i>
+                  Historial Reciente
+                </h3>
+                <div
+                  id="recentHistory"
+                  class="space-y-3 max-h-96 overflow-y-auto"
+                >
+                  <div class="text-center text-tempel-gray py-8">
+                    <i class="fas fa-inbox text-4xl mb-4"></i>
+                    <p>No hay registros aún</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Explorador de Evidencia -->
+              <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-tempel-blue-dark mb-4">
+                  <i class="fas fa-cloud mr-2"></i>
+                  Evidencia en la Nube
+                </h3>
+                <div id="cloudExplorer" class="space-y-2">
+                  <div
+                    class="folder-item flex items-center p-2 hover:bg-tempel-gray-light rounded-lg cursor-pointer transition-colors"
+                  >
+                    <i class="fas fa-folder text-tempel-blue mr-3"></i>
+                    <span class="text-tempel-blue-dark">2024</span>
+                  </div>
+                  <div class="ml-6 space-y-1">
+                    <div
+                      class="folder-item flex items-center p-2 hover:bg-tempel-gray-light rounded-lg cursor-pointer transition-colors"
+                    >
+                      <i class="fas fa-folder text-tempel-blue mr-3"></i>
+                      <span class="text-tempel-blue-dark">Octubre</span>
+                    </div>
+                    <div class="ml-6 space-y-1">
+                      <div
+                        class="file-item flex items-center p-2 hover:bg-tempel-gray-light rounded-lg cursor-pointer transition-colors"
+                      >
+                        <i
+                          class="fas fa-file-image text-tempel-warning mr-3"
+                        ></i>
+                        <span class="text-sm text-tempel-gray"
+                          >caja_001.jpg</span
+                        >
+                      </div>
+                      <div
+                        class="file-item flex items-center p-2 hover:bg-tempel-gray-light rounded-lg cursor-pointer transition-colors"
+                      >
+                        <i class="fas fa-file-pdf text-tempel-error mr-3"></i>
+                        <span class="text-sm text-tempel-gray"
+                          >reporte_001.pdf</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección: Evidencias -->
+        <div id="evidenceSection" class="section-content hidden p-8">
+          <div class="mb-6">
+            <h2 class="text-3xl font-bold text-tempel-blue-dark mb-2">
+              Gestión de Evidencias
+            </h2>
+            <p class="text-tempel-gray">
+              Explorador avanzado de archivos de evidencia organizados por año y
+              número de OP
+            </p>
+          </div>
+
+          <!-- Filtros de Búsqueda -->
+          <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-tempel-gray mb-2"
+                  >Buscar OP</label
+                >
+                <div class="relative">
+                  <input
+                    id="searchOP"
+                    type="text"
+                    placeholder="OP-2024-001..."
+                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tempel-blue focus:border-transparent"
+                  />
+                  <i
+                    class="fas fa-search absolute left-3 top-3 text-tempel-gray"
+                  ></i>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-tempel-gray mb-2"
+                  >Año</label
+                >
+                <select
+                  id="filterYear"
+                  class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tempel-blue"
+                >
+                  <option value="">Todos los años</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-tempel-gray mb-2"
+                  >Tipo de Archivo</label
+                >
+                <select
+                  id="filterFileType"
+                  class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tempel-blue"
+                >
+                  <option value="">Todos los tipos</option>
+                  <option value="jpg">Imágenes (JPG)</option>
+                  <option value="pdf">Reportes (PDF)</option>
+                  <option value="txt">Datos (TXT)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-tempel-gray mb-2"
+                  >Estado</label
+                >
+                <select
+                  id="filterStatus"
+                  class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tempel-blue"
+                >
+                  <option value="">Todos los estados</option>
+                  <option value="approved">Aprobados</option>
+                  <option value="alert">Alertas</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-between items-center">
+              <button
+                id="clearFilters"
+                class="text-tempel-blue hover:text-tempel-blue-dark"
+              >
+                <i class="fas fa-times mr-1"></i>
+                Limpiar filtros
+              </button>
+              <div class="text-sm text-tempel-gray">
+                <span id="resultsCount">0</span> resultados encontrados
+              </div>
+            </div>
+          </div>
+
+          <!-- Explorador de Archivos -->
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Panel de Navegación (Árbol de Carpetas) -->
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3
+                  class="text-lg font-bold text-tempel-blue-dark mb-4 flex items-center"
+                >
+                  <i class="fas fa-folder-tree mr-2"></i>
+                  Estructura de Archivos
+                </h3>
+                <div id="folderTree" class="space-y-1 max-h-96 overflow-y-auto">
+                  <!-- Contenido dinámico del árbol de carpetas -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Principal de Archivos -->
+            <div class="lg:col-span-3">
+              <div class="bg-white rounded-xl shadow-lg">
+                <!-- Breadcrumb -->
+                <div class="p-4 border-b border-gray-200">
+                  <div class="flex items-center space-x-2 text-sm">
+                    <i class="fas fa-home text-tempel-blue"></i>
+                    <span id="breadcrumb" class="text-tempel-gray"
+                      >/ evidencias</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Tabla de Archivos -->
+                <div class="overflow-x-auto">
+                  <table class="w-full">
+                    <thead class="bg-tempel-gray-light">
+                      <tr>
+                        <th
+                          class="text-left py-3 px-4 font-semibold text-tempel-blue-dark"
+                        >
+                          <i class="fas fa-file mr-2"></i>Nombre
+                        </th>
+                        <th
+                          class="text-left py-3 px-4 font-semibold text-tempel-blue-dark"
+                        >
+                          <i class="fas fa-calendar mr-2"></i>Fecha
+                        </th>
+                        <th
+                          class="text-left py-3 px-4 font-semibold text-tempel-blue-dark"
+                        >
+                          <i class="fas fa-weight mr-2"></i>Tamaño
+                        </th>
+                        <th
+                          class="text-left py-3 px-4 font-semibold text-tempel-blue-dark"
+                        >
+                          <i class="fas fa-check-circle mr-2"></i>Estado
+                        </th>
+                        <th
+                          class="text-left py-3 px-4 font-semibold text-tempel-blue-dark"
+                        >
+                          <i class="fas fa-cog mr-2"></i>Acciones
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody id="filesTable" class="divide-y divide-gray-200">
+                      <!-- Contenido dinámico de archivos -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Paginación -->
+                <div
+                  class="p-4 border-t border-gray-200 flex justify-between items-center"
+                >
+                  <div class="text-sm text-tempel-gray">
+                    Mostrando <span id="showingFrom">1</span>-<span
+                      id="showingTo"
+                      >10</span
+                    >
+                    de <span id="totalResults">0</span> archivos
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      id="prevPage"
+                      class="px-3 py-1 bg-tempel-gray-light text-tempel-gray rounded hover:bg-tempel-blue hover:text-white transition-colors"
+                      disabled
+                    >
+                      <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="pageNumbers" class="flex space-x-1">
+                      <!-- Números de página dinámicos -->
+                    </div>
+                    <button
+                      id="nextPage"
+                      class="px-3 py-1 bg-tempel-gray-light text-tempel-gray rounded hover:bg-tempel-blue hover:text-white transition-colors"
+                    >
+                      <i class="fas fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estadísticas de Evidencias -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-6">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+              <div
+                class="text-3xl font-bold text-tempel-blue mb-2"
+                id="totalFiles"
+              >
+                0
+              </div>
+              <p class="text-tempel-gray">Total de Archivos</p>
+              <div class="mt-2">
+                <i class="fas fa-files-o text-tempel-blue text-xl"></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+              <div
+                class="text-3xl font-bold text-tempel-success mb-2"
+                id="approvedFiles"
+              >
+                0
+              </div>
+              <p class="text-tempel-gray">OPs Aprobadas</p>
+              <div class="mt-2">
+                <i class="fas fa-check-circle text-tempel-success text-xl"></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+              <div
+                class="text-3xl font-bold text-tempel-warning mb-2"
+                id="alertFiles"
+              >
+                0
+              </div>
+              <p class="text-tempel-gray">OPs con Alerta</p>
+              <div class="mt-2">
+                <i
+                  class="fas fa-exclamation-triangle text-tempel-warning text-xl"
+                ></i>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+              <div
+                class="text-3xl font-bold text-tempel-gray mb-2"
+                id="storageUsed"
+              >
+                0
+              </div>
+              <p class="text-tempel-gray">GB Almacenados</p>
+              <div class="mt-2">
+                <i class="fas fa-hdd text-tempel-gray text-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección: Reportes -->
+        <div id="reportsSection" class="section-content hidden p-8">
+          <div class="text-center py-20">
+            <i class="fas fa-chart-bar text-6xl text-tempel-gray mb-4"></i>
+            <h2 class="text-2xl font-bold text-tempel-blue-dark mb-2">
+              Módulo de Reportes
+            </h2>
+            <p class="text-tempel-gray">Próximamente disponible</p>
+          </div>
+        </div>
+
+        <!-- Sección: Configuración -->
+        <div id="settingsSection" class="section-content hidden p-8">
+          <div class="text-center py-20">
+            <i class="fas fa-cog text-6xl text-tempel-gray mb-4"></i>
+            <h2 class="text-2xl font-bold text-tempel-blue-dark mb-2">
+              Configuración del Sistema
+            </h2>
+            <p class="text-tempel-gray">Próximamente disponible</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal de Detalles -->
+    <div
+      id="detailsModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-xl p-8 max-w-lg w-full mx-4">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold text-tempel-blue-dark">
+            Detalles del Análisis
+          </h3>
+          <button
+            id="closeModal"
+            class="text-tempel-gray hover:text-tempel-blue"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        <div id="modalContent">
+          <!-- Contenido dinámico -->
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
